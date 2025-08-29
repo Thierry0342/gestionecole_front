@@ -1,12 +1,16 @@
-export default function KpiCard({ title, value, subtitle }) {
-    return (
-      <div className="card shadow-sm h-100">
-        <div className="card-body">
-          <div className="fw-semibold text-muted">{title}</div>
-          <div className="display-6">{value ?? "—"}</div>
-          {subtitle && <div className="small text-secondary">{subtitle}</div>}
-        </div>
+// src/components/KpiCard.jsx
+export default function KpiCard({ title, value, icon, color }) {
+  const cardClassName = `kpi-card ${color}`;
+
+  return (
+    <div className={cardClassName}>
+      <div>
+        <h2 className="value">{value}</h2>
+        <p className="title">{title}</p>
       </div>
-    );
-  }
-  
+      <div className="icon">
+        {icon}
+      </div>
+    </div>
+  );
+}
